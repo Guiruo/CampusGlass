@@ -9,6 +9,7 @@ struct ProfileView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     header
+                    accountCard
                     statsCard
                     settingsCard
                     aboutCard
@@ -47,6 +48,51 @@ struct ProfileView: View {
             }
         }
         .padding(.top, 8)
+    }
+
+    private var accountCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle(title: "学校账号")
+            Card {
+                VStack(alignment: .leading, spacing: 14) {
+                    NavigationLink {
+                        WebPageView(title: "学校账号登录", urlString: "https://in.aiit.edu.cn/")
+                    } label: {
+                        accountRow(icon: "person.crop.circle.fill",
+                                   title: "学校账号登录（信息门户）",
+                                   detail: "统一身份认证，登录后可用官方服务")
+                    }
+                    .buttonStyle(.plain)
+                    Divider()
+                    NavigationLink {
+                        WebPageView(title: "服务大厅", urlString: "https://in.aiit.edu.cn/app-portal/")
+                    } label: {
+                        accountRow(icon: "square.grid.2x2.fill",
+                                   title: "安小信服务大厅",
+                                   detail: "课表、成绩、一卡通等官方服务")
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            Text("账号密码在官方页面输入，App 不收集保存；登录状态由官方网页 cookie 保持。")
+                .font(.footnote).foregroundStyle(.secondary)
+        }
+    }
+
+    private func accountRow(icon: String, title: String, detail: String) -> some View {
+        HStack(spacing: 12) {
+            IconBadge(icon: icon)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.subheadline.weight(.medium)).foregroundStyle(Theme.ink)
+                Text(detail).font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            SourceTag(isLocal: false)
+            Image(systemName: "chevron.right")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+        }
+        .contentShape(Rectangle())
     }
 
     private var statsCard: some View {

@@ -118,9 +118,9 @@ enum Catalog {
 
     static let services: [ServiceItem] = [
         // 官方入口（学校官网首页核实的官方站点，登录由本人在官方页面完成）
-        .init(category: "官方入口", name: "信息门户", icon: "building.columns.fill",
-              destination: .web(title: "信息门户", url: "https://in.aiit.edu.cn"),
-              note: "统一身份认证入口"),
+        .init(category: "官方入口", name: "学校账号登录", icon: "person.crop.circle.fill",
+              destination: .web(title: "学校账号登录", url: "https://in.aiit.edu.cn/"),
+              note: "信息门户统一身份认证；账号密码在官方页面输入，App 不收集保存"),
         .init(category: "官方入口", name: "教务系统", icon: "book.fill",
               destination: .web(title: "教务系统", url: "https://teach.aiit.edu.cn/sso/uaaclogin"),
               note: "官方课表/成绩查询；如加载失败，改从信息门户进入"),

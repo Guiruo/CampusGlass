@@ -36,6 +36,7 @@ struct HomeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     header
+                    loginCard
                     todayCard
                     quickGrid
                     memoCard
@@ -58,6 +59,33 @@ struct HomeView: View {
                 .font(.subheadline).foregroundStyle(.secondary)
         }
         .padding(.top, 8)
+    }
+
+    private var loginCard: some View {
+        NavigationLink {
+            WebPageView(title: "学校账号登录", urlString: "https://in.aiit.edu.cn/")
+        } label: {
+            GlassCard {
+                HStack(spacing: 14) {
+                    IconBadge(icon: "person.crop.circle.fill", size: 54)
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(spacing: 8) {
+                            Text("学校账号登录")
+                                .font(.headline).foregroundStyle(Theme.ink)
+                            SourceTag(isLocal: false)
+                        }
+                        Text("登录信息门户后，可用服务大厅、课表、成绩等官方服务。账号密码在官方页面输入，App 不收集保存，登录状态由官方网页保持。")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                            .multilineTextAlignment(.leading)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+        .buttonStyle(.plain)
     }
 
     private var todayCard: some View {

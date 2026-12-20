@@ -103,7 +103,13 @@ struct SourceTag: View {
 // MARK: - 内置浏览器（打开官方公开网页，登录由用户本人在官方页面完成）
 
 final class WebViewStore: NSObject, ObservableObject, WKNavigationDelegate {
-    let webView = WKWebView()
+    // 使用默认持久化 websiteDataStore，官方网页 cookie 得以保留登录状态；
+    // 切勿改为 nonPersistent，否则每次打开都要重新登录。
+    let webView: WKWebView = {
+        let config = WKWebViewConfiguration()
+        config.websiteDataStore = .default()
+        return WKWebView(frame: .zero, configuration: config)
+    }()
     @Published var canGoBack = false
     @Published var canGoForward = false
     @Published var isLoading = false
